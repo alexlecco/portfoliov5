@@ -1,0 +1,108 @@
+import type { Dictionary } from "./en";
+
+export const es: Dictionary = {
+  meta: {
+    title: "Alex Villecco, Ingeniero de Software Senior, Web & Mobile",
+    description:
+      "Ingeniero de software senior con 8 años desarrollando productos web y móviles para fintech, banca, streaming y salud. React, React Native, TypeScript y Next.js.",
+  },
+  nav: {
+    label: "Secciones",
+    profile: "Perfil",
+    experience: "Experiencia",
+    projects: "Proyectos",
+    contact: "Contacto",
+  },
+  actions: {
+    viewExperience: "Ver experiencia",
+    downloadCv: "Descargar CV",
+    getInTouch: "Hablemos",
+    sendMessage: "Enviar mensaje",
+    sending: "Enviando...",
+    copyEmail: "Copiar email",
+    copied: "Copiado",
+    backToTop: "Volver arriba",
+    sendEmail: "Enviar email",
+    seeProject: "Ver proyecto",
+    sendAnother: "Enviar otro mensaje",
+  },
+  theme: {
+    light: "Claro",
+    dark: "Oscuro",
+    switchToLight: "Cambiar a tema claro",
+    switchToDark: "Cambiar a tema oscuro",
+  },
+  locale: {
+    label: "Idioma",
+    en: "Inglés",
+    es: "Español",
+    switchToEnglish: "Cambiar a inglés",
+    switchToSpanish: "Cambiar a español",
+  },
+  hero: {
+    facts: {
+      basedIn: "Con base en",
+      timezone: "Zona horaria",
+      experience: "Experiencia",
+      years: "años",
+      remote: "Remoto",
+    },
+  },
+  experience: {
+    title: "Experiencia",
+    present: "Actualidad",
+    remote: "Remoto",
+    hybrid: "Híbrido",
+    onsite: "Presencial",
+    client: "Cliente",
+    skills: "Habilidades",
+    education: "Educación",
+    languages: "Idiomas",
+    downloadCv: "Descargar CV",
+  },
+  projects: {
+    title: "Proyectos",
+    intro: "Algunas cosas que estoy construyendo, empezando por Conto.",
+    status: {
+      live: "En vivo",
+      "in-progress": "En progreso",
+      archived: "Archivado",
+    },
+    emptyTitle: "Hay más proyectos en camino.",
+    emptyBody:
+      "Si estás construyendo algo en fintech, salud o gastronomía, me gustaría saberlo.",
+    emptyCta: "Contame de qué se trata",
+  },
+  contact: {
+    title: "Contacto",
+    intro: "¿Tenés un rol, un producto o una idea? Escribime.",
+    emailLabel: "Email",
+    locationLabel: "Ubicación",
+    timezoneLabel: "Zona horaria",
+    socialsLabel: "En otros lados",
+    form: {
+      name: "Nombre",
+      email: "Email",
+      message: "Mensaje",
+      messageHint: "Unas líneas sobre el rol, el producto o la idea.",
+      submit: "Enviar mensaje",
+      sending: "Enviando...",
+      successTitle: "Mensaje enviado.",
+      successBody: "Gracias por escribirme. Te respondo pronto.",
+      sendAnother: "Enviar otro mensaje",
+      error: "Algo salió mal. Probá de nuevo o escribime directo.",
+      fallbackTitle: "¿Preferís email?",
+      fallbackBody: "Escribime directo y te respondo.",
+      fallbackCta: "Enviar email",
+    },
+  },
+  footer: {
+    rights: "Todos los derechos reservados.",
+    builtWith: "Hecho con Next.js.",
+  },
+  a11y: {
+    skipToContent: "Saltar al contenido",
+    opensInNewTab: "se abre en una pestaña nueva",
+    externalLink: "Enlace externo",
+  },
+};
