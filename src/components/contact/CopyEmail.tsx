@@ -3,16 +3,20 @@
 import { useEffect, useRef, useState } from "react";
 import { CheckIcon, CopyIcon } from "@/components/ui/icons";
 
+type CopyState = "idle" | "copied" | "failed";
+
 export function CopyEmail({
   email,
   copyLabel,
   copiedLabel,
+  failedLabel,
 }: {
   email: string;
   copyLabel: string;
   copiedLabel: string;
+  failedLabel: string;
 }) {
-  const [copied, setCopied] = useState(false);
+  const [state, setState] = useState<CopyState>("idle");
   const timeout = useRef<number | null>(null);
 
   useEffect(() => {
@@ -20,6 +24,11 @@ export function CopyEmail({
       if (timeout.current) window.clearTimeout(timeout.current);
     };
   }, []);
+
+  function resetAfter(delay: number) {
+    if (timeout.current) window.clearTimeout(timeout.current);
+    timeout.current = window.setTimeout(() => setState("idle"), delay);
+  }
 
   async function copy() {
     try {
@@ -33,32 +42,40 @@ export function CopyEmail({
         area.style.opacity = "0";
         document.body.appendChild(area);
         area.select();
-        document.execCommand("copy");
+        const succeeded = document.execCommand("copy");
         document.body.removeChild(area);
+        if (!succeeded) throw new Error("Copy command failed");
       }
 
-      setCopied(true);
-      if (timeout.current) window.clearTimeout(timeout.current);
-      timeout.current = window.setTimeout(() => setCopied(false), 2000);
+      setState("copied");
+      resetAfter(2000);
     } catch {
-      setCopied(false);
+      setState("failed");
+      resetAfter(4000);
     }
   }
+
+  const label =
+    state === "copied"
+      ? copiedLabel
+      : state === "failed"
+        ? failedLabel
+        : copyLabel;
 
   return (
     <button
       type="button"
       onClick={copy}
-      className="contact-copy mt-4 inline-flex items-center gap-2 text-sm font-medium transition-colors"
+      className="contact-copy mt-4 inline-flex min-h-10 items-center gap-2 text-left text-sm font-medium transition-colors"
     >
-      {copied ? (
-        <CheckIcon className="h-4 w-4" />
+      {state === "copied" ? (
+        <CheckIcon className="h-4 w-4 shrink-0" />
       ) : (
-        <CopyIcon className="h-4 w-4" />
+        <CopyIcon className="h-4 w-4 shrink-0" />
       )}
-      <span>{copied ? copiedLabel : copyLabel}</span>
+      <span aria-hidden="true">{label}</span>
       <span aria-live="polite" className="sr-only">
-        {copied ? copiedLabel : ""}
+        {state === "idle" ? "" : label}
       </span>
     </button>
   );

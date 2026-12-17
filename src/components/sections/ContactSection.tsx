@@ -3,6 +3,7 @@ import { ContactForm } from "@/components/contact/ContactForm";
 import { CopyEmail } from "@/components/contact/CopyEmail";
 import { SocialLinks } from "@/components/layout/SocialLinks";
 import { SectionHeading } from "@/components/sections/SectionHeading";
+import { DownloadIcon } from "@/components/ui/icons";
 import { profile } from "@/content/profile";
 import type { Locale } from "@/content/types";
 import type { Dictionary } from "@/i18n";
@@ -19,7 +20,7 @@ export function ContactSection({
     <section
       id="contact"
       aria-labelledby="contact-title"
-      className="scroll-mt-28 border-t border-line pt-14 lg:pt-20"
+      className="border-t border-line pt-14 lg:pt-20"
     >
       <SectionHeading
         id="contact-title"
@@ -30,9 +31,9 @@ export function ContactSection({
       <div className="contact-panel mt-12 rounded-[1.75rem] p-5 sm:p-10 lg:p-12">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
           <div>
-            <p className="text-sm font-semibold text-muted">
+            <h3 className="font-display text-2xl font-bold tracking-[-0.02em] text-muted">
               {t.contact.emailLabel}
-            </p>
+            </h3>
             <a
               href={`mailto:${profile.email}`}
               className="link mt-2 block break-words font-display text-[clamp(1.3rem,3.2vw,2.6rem)] font-bold leading-[1.08] tracking-[-0.035em]"
@@ -44,32 +45,37 @@ export function ContactSection({
               email={profile.email}
               copyLabel={t.actions.copyEmail}
               copiedLabel={t.actions.copied}
+              failedLabel={t.actions.copyFailed}
             />
 
-            <dl className="mt-8 space-y-3 border-t border-contact-line pt-5 text-sm">
-              <div className="flex justify-between gap-4">
-                <dt className="text-muted">{t.contact.locationLabel}</dt>
-                <dd className="font-medium">{profile.location[locale]}</dd>
-              </div>
-              <div className="flex justify-between gap-4">
-                <dt className="text-muted">{t.contact.timezoneLabel}</dt>
-                <dd className="font-medium">{profile.timezone}</dd>
-              </div>
-            </dl>
+            <div className="mt-6">
+              <a
+                href={profile.cv[locale]}
+                download
+                className="button-secondary"
+              >
+                <DownloadIcon className="mr-2 h-4 w-4" />
+                {t.actions.downloadCv} (PDF)
+              </a>
+            </div>
 
             <div className="mt-8">
               <p className="text-sm font-semibold text-muted">
                 {t.contact.socialsLabel}
               </p>
-              <SocialLinks t={t} className="mt-3" />
+              <SocialLinks t={t} className="mt-2" />
             </div>
           </div>
 
           <div>
             {formspreeFormId ? (
-              <ContactForm formId={formspreeFormId} t={t} />
+              <ContactForm
+                formId={formspreeFormId}
+                t={t}
+                email={profile.email}
+              />
             ) : (
-              <ContactFallback email={profile.email} t={t} />
+              <ContactFallback t={t} />
             )}
           </div>
         </div>

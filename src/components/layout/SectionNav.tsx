@@ -41,6 +41,12 @@ export function SectionNav({ t }: { t: Dictionary }) {
     };
   }, []);
 
+  useEffect(() => {
+    const root = document.documentElement;
+    root.classList.add("smooth-scroll");
+    return () => root.classList.remove("smooth-scroll");
+  }, []);
+
   const items = [
     { id: "profile" as const, label: t.nav.profile },
     { id: "experience" as const, label: t.nav.experience },
@@ -49,15 +55,15 @@ export function SectionNav({ t }: { t: Dictionary }) {
   ];
 
   return (
-    <nav aria-label={t.nav.label}>
-      <ul className="no-scrollbar flex items-center gap-0.5 overflow-x-auto px-5 py-1.5 sm:gap-1 sm:px-8 sm:py-2.5 lg:justify-center lg:overflow-visible lg:px-0 lg:py-0">
+    <nav aria-label={t.nav.label} className="min-w-0">
+      <ul className="no-scrollbar nav-fade flex items-center gap-0.5 overflow-x-auto pr-4 lg:gap-1 lg:overflow-visible lg:pr-0">
         {items.map((item) => (
           <li key={item.id} className="shrink-0">
             <a
               href={`#${item.id}`}
               aria-current={active === item.id ? "location" : undefined}
               className={cn(
-                "inline-flex whitespace-nowrap rounded-full px-2 py-2 text-[13px] font-medium transition-colors min-[380px]:px-3 min-[380px]:text-sm lg:py-1.5",
+                "inline-flex h-10 items-center whitespace-nowrap rounded-full px-2.5 text-[13px] font-medium transition-colors min-[380px]:px-3 sm:text-sm lg:px-3.5",
                 active === item.id
                   ? "bg-ink text-paper"
                   : "text-muted hover:bg-surface hover:text-ink",

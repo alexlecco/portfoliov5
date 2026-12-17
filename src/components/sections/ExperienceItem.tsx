@@ -7,10 +7,12 @@ export function ExperienceItem({
   experience,
   locale,
   t,
+  compact = false,
 }: {
   experience: Experience;
   locale: Locale;
   t: Dictionary;
+  compact?: boolean;
 }) {
   const period = formatPeriod(
     experience.start,
@@ -18,6 +20,29 @@ export function ExperienceItem({
     locale,
     t.experience.present,
   );
+
+  if (compact) {
+    return (
+      <li className="grid gap-1 border-t border-line py-4 sm:grid-cols-[190px_minmax(0,1fr)] sm:gap-10">
+        <span className="text-sm font-semibold tabular-nums text-muted">
+          {period}
+        </span>
+        <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+          <p className="text-sm">
+            <span className="font-semibold">{experience.role[locale]}</span>
+            <span className="text-muted">
+              {" · "}
+              {experience.company}
+              {experience.client ? ` (${experience.client})` : ""}
+            </span>
+          </p>
+          <p className="text-xs font-semibold text-accent">
+            {experience.domain[locale]}
+          </p>
+        </div>
+      </li>
+    );
+  }
 
   return (
     <li className="grid gap-4 border-t border-line py-8 sm:grid-cols-[150px_minmax(0,1fr)] sm:gap-8 lg:grid-cols-[190px_minmax(0,1fr)] lg:gap-10 lg:py-10">
@@ -32,7 +57,10 @@ export function ExperienceItem({
       </div>
 
       <div>
-        <h3 className="font-display text-[1.55rem] font-bold leading-tight tracking-[-0.025em]">
+        <p className="text-sm font-semibold text-accent">
+          {experience.domain[locale]}
+        </p>
+        <h3 className="mt-1.5 font-display text-[1.55rem] font-bold leading-tight tracking-[-0.025em]">
           {experience.role[locale]}
         </h3>
         <p className="mt-1.5 text-sm text-muted">

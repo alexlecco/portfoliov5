@@ -13,6 +13,7 @@ export interface Experience {
   id: string;
   company: string;
   client?: string;
+  domain: LocalizedText;
   role: LocalizedText;
   start: DatePoint;
   end: DatePoint | "present";
@@ -33,6 +34,8 @@ export interface Project {
   status: ProjectStatus;
   year: number;
   stack: string[];
+  casePoints?: LocalizedList;
+  note?: LocalizedText;
   links?: { label: LocalizedText; href: string }[];
 }
 

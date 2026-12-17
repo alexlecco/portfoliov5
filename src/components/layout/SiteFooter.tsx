@@ -22,7 +22,7 @@ export function SiteFooter({ t }: { t: Dictionary }) {
           <SocialLinks t={t} />
           <a
             href="#profile"
-            className="text-sm font-medium text-muted transition-colors hover:text-accent"
+            className="link inline-flex min-h-10 items-center text-sm font-medium"
           >
             {t.actions.backToTop}
           </a>

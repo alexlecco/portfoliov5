@@ -80,9 +80,12 @@
 }
 
 html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 7rem;
+  scroll-padding-top: 4.5rem;
   -webkit-text-size-adjust: 100%;
+}
+
+.smooth-scroll {
+  scroll-behavior: smooth;
 }
 
 body {
@@ -142,6 +145,12 @@ h3 {
 
 .no-scrollbar::-webkit-scrollbar {
   display: none;
+}
+
+@media (max-width: 1023px) {
+  .nav-fade {
+    mask-image: linear-gradient(to right, #000 calc(100% - 18px), transparent);
+  }
 }
 
 @layer components {
@@ -215,6 +224,10 @@ h3 {
     border-color: var(--field-focus, var(--accent));
   }
 
+  .field[aria-invalid="true"] {
+    border-color: var(--field-error, var(--warm));
+  }
+
   .field::placeholder {
     color: var(
       --field-placeholder,
@@ -226,6 +239,28 @@ h3 {
     border-radius: 30%;
     background: var(--accent);
     color: var(--accent-ink);
+  }
+
+  .disclosure summary {
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .disclosure summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .disclosure-icon {
+    transition: transform 180ms ease;
+  }
+
+  .disclosure[open] .disclosure-icon {
+    transform: rotate(180deg);
+  }
+
+  .skill-panel .chip {
+    background: var(--paper);
+    color: var(--ink);
   }
 
   .site-header {
@@ -380,14 +415,14 @@ h3 {
   z-index: 2;
 }
 
-@media (min-width: 1024px) {
-  html {
-    scroll-padding-top: 5.5rem;
+@media (prefers-reduced-motion: no-preference) {
+  .smooth-scroll {
+    scroll-behavior: smooth;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
+  .smooth-scroll {
     scroll-behavior: auto;
   }
 

@@ -3,6 +3,7 @@
 import { useSyncExternalStore, type MouseEvent } from "react";
 import { flushSync } from "react-dom";
 import { useTheme } from "next-themes";
+import { MoonIcon, SunIcon } from "@/components/ui/icons";
 import type { Dictionary } from "@/i18n";
 import { cn } from "@/lib/cn";
 
@@ -34,8 +35,11 @@ export function ThemeToggle({
       return;
     }
 
-    const x = event.clientX;
-    const y = event.clientY;
+    const rect = event.currentTarget.getBoundingClientRect();
+    const fromKeyboard =
+      event.detail === 0 || (event.clientX === 0 && event.clientY === 0);
+    const x = fromKeyboard ? rect.left + rect.width / 2 : event.clientX;
+    const y = fromKeyboard ? rect.top + rect.height / 2 : event.clientY;
     const radius = Math.hypot(
       Math.max(x, window.innerWidth - x),
       Math.max(y, window.innerHeight - y),
@@ -71,21 +75,15 @@ export function ThemeToggle({
       aria-label={label}
       title={label}
       className={cn(
-        "inline-flex h-9 w-9 items-center justify-center rounded-full border border-line bg-paper text-muted transition-colors hover:border-ink hover:text-ink",
+        "inline-flex h-10 w-10 items-center justify-center rounded-full border border-line bg-paper text-muted transition-colors hover:border-ink hover:text-ink",
         className,
       )}
     >
-      <svg
-        viewBox="0 0 24 24"
-        aria-hidden="true"
-        className="h-4 w-4"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.5"
-      >
-        <circle cx="12" cy="12" r="8" />
-        <path d="M12 4a8 8 0 0 0 0 16V4Z" fill="currentColor" stroke="none" />
-      </svg>
+      {isDark ? (
+        <MoonIcon className="h-4 w-4" />
+      ) : (
+        <SunIcon className="h-4 w-4" />
+      )}
     </button>
   );
 }

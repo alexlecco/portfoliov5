@@ -33,6 +33,20 @@ export function ProjectFeature({
           {project.summary[locale]}
         </p>
 
+        {project.casePoints ? (
+          <ul className="mt-5 space-y-2 text-[0.97rem] leading-[1.6] text-deep-muted">
+            {project.casePoints[locale].map((point) => (
+              <li key={point} className="flex gap-3">
+                <span
+                  aria-hidden="true"
+                  className="mt-[0.55em] h-1.5 w-1.5 shrink-0 rounded-full bg-warm"
+                />
+                <span>{point}</span>
+              </li>
+            ))}
+          </ul>
+        ) : null}
+
         <ul className="mt-5 flex flex-wrap gap-2">
           {project.stack.map((technology) => (
             <li key={technology} className="chip">
@@ -40,6 +54,10 @@ export function ProjectFeature({
             </li>
           ))}
         </ul>
+
+        {project.note ? (
+          <p className="mt-4 text-sm text-deep-muted">{project.note[locale]}</p>
+        ) : null}
 
         {project.links && project.links.length > 0 ? (
           <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium">

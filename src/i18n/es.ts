@@ -21,6 +21,7 @@ export const es: Dictionary = {
     sending: "Enviando...",
     copyEmail: "Copiar email",
     copied: "Copiado",
+    copyFailed: "No se pudo copiar — seleccioná la dirección",
     backToTop: "Volver arriba",
     sendEmail: "Enviar email",
     seeProject: "Ver proyecto",
@@ -38,6 +39,7 @@ export const es: Dictionary = {
     es: "Español",
     switchToEnglish: "Cambiar a inglés",
     switchToSpanish: "Cambiar a español",
+    switched: "Idioma cambiado a español",
   },
   hero: {
     facts: {
@@ -59,10 +61,13 @@ export const es: Dictionary = {
     education: "Educación",
     languages: "Idiomas",
     downloadCv: "Descargar CV",
+    earlier: "Experiencia anterior",
+    earlyCareer: "Inicios de carrera",
+    roles: "puestos",
   },
   projects: {
     title: "Proyectos",
-    intro: "Algunas cosas que estoy construyendo, empezando por Conto.",
+    intro: "Cosas que estoy construyendo. Conto es el foco actual.",
     status: {
       live: "En vivo",
       "in-progress": "En progreso",
@@ -70,17 +75,16 @@ export const es: Dictionary = {
     },
     emptyTitle: "Hay más proyectos en camino.",
     emptyBody:
-      "Si estás construyendo algo en fintech, salud o gastronomía, me gustaría saberlo.",
+      "Si estás construyendo algo en fintech, salud o gastronomía y locales, me gustaría saberlo.",
     emptyCta: "Contame de qué se trata",
   },
   contact: {
     title: "Contacto",
     intro: "¿Tenés un rol, un producto o una idea? Escribime.",
     emailLabel: "Email",
-    locationLabel: "Ubicación",
-    timezoneLabel: "Zona horaria",
     socialsLabel: "En otros lados",
     form: {
+      title: "Mandame un mensaje",
       name: "Nombre",
       email: "Email",
       message: "Mensaje",
@@ -90,10 +94,19 @@ export const es: Dictionary = {
       successTitle: "Mensaje enviado.",
       successBody: "Gracias por escribirme. Te respondo pronto.",
       sendAnother: "Enviar otro mensaje",
-      error: "Algo salió mal. Probá de nuevo o escribime directo.",
-      fallbackTitle: "¿Preferís email?",
-      fallbackBody: "Escribime directo y te respondo.",
-      fallbackCta: "Enviar email",
+      errorLead: "Algo salió mal. Probá de nuevo o",
+      errorLink: "escribime directo.",
+      fieldRequired: "Este campo es obligatorio.",
+      emailInvalid: "Ingresá un email válido.",
+      fallbackTitle: "Escribime directo",
+      fallbackBody:
+        "Contame del rol, el producto o los tiempos y te respondo.",
+      fallbackListTitle: "Qué incluir",
+      fallbackItems: [
+        "El rol o el producto",
+        "Un link, si hay",
+        "Plazos o disponibilidad",
+      ],
     },
   },
   footer: {

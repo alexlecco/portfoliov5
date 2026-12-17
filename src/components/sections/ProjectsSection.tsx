@@ -15,7 +15,7 @@ export function ProjectsSection({
     <section
       id="projects"
       aria-labelledby="projects-title"
-      className="scroll-mt-28 border-t border-line pt-14 lg:pt-20"
+      className="border-t border-line pt-14 lg:pt-20"
     >
       <SectionHeading
         id="projects-title"
@@ -32,17 +32,15 @@ export function ProjectsSection({
         />
       ))}
 
-      <div className="mt-10 grid gap-4 border-t border-line pt-8 sm:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] sm:gap-12">
-        <h3 className="font-display text-[1.8rem] font-bold leading-tight tracking-[-0.025em]">
-          {t.projects.emptyTitle}
-        </h3>
-        <div>
+      <div className="mt-10 border-t border-line pt-8 sm:grid sm:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] sm:gap-12">
+        <p className="text-sm font-semibold">{t.projects.emptyTitle}</p>
+        <div className="mt-2 sm:mt-0">
           <p className="max-w-[58ch] leading-[1.68] text-muted">
             {t.projects.emptyBody}
           </p>
           <a
             href="#contact"
-            className="link mt-4 inline-block text-sm font-semibold"
+            className="link mt-3 inline-flex min-h-10 items-center text-sm font-semibold"
           >
             {t.projects.emptyCta}
           </a>

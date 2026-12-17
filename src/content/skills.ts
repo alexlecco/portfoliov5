@@ -3,7 +3,7 @@ import type { SkillGroup } from "./types";
 export const skillGroups: SkillGroup[] = [
   {
     id: "languages",
-    label: { en: "Languages", es: "Lenguajes" },
+    label: { en: "Programming languages", es: "Lenguajes" },
     items: {
       en: ["TypeScript", "JavaScript (ES6+)", "SQL", "HTML5", "CSS3"],
       es: ["TypeScript", "JavaScript (ES6+)", "SQL", "HTML5", "CSS3"],
@@ -14,32 +14,20 @@ export const skillGroups: SkillGroup[] = [
     label: { en: "Frontend", es: "Frontend" },
     items: {
       en: [
-        "React 18",
+        "React 19",
         "Next.js",
         "Redux Toolkit",
         "Zustand",
-        "Hooks",
-        "Context API",
         "Tailwind CSS",
-        "Sass/BEM",
-        "Bootstrap",
-        "Ant Design",
-        "Responsive design",
         "Web performance",
         "Accessibility (WCAG)",
       ],
       es: [
-        "React 18",
+        "React 19",
         "Next.js",
         "Redux Toolkit",
         "Zustand",
-        "Hooks",
-        "Context API",
         "Tailwind CSS",
-        "Sass/BEM",
-        "Bootstrap",
-        "Ant Design",
-        "Diseño responsivo",
         "Rendimiento web",
         "Accesibilidad (WCAG)",
       ],
@@ -55,7 +43,7 @@ export const skillGroups: SkillGroup[] = [
         "React Navigation",
         "NativeBase",
         "Geolocation & maps",
-        "App Store / Google Play release cycles",
+        "App Store / Google Play releases",
       ],
       es: [
         "React Native",
@@ -63,7 +51,7 @@ export const skillGroups: SkillGroup[] = [
         "React Navigation",
         "NativeBase",
         "Geolocalización y mapas",
-        "Ciclos de publicación en App Store / Google Play",
+        "Publicación en App Store / Google Play",
       ],
     },
   },
@@ -79,8 +67,8 @@ export const skillGroups: SkillGroup[] = [
     id: "data",
     label: { en: "Data", es: "Datos" },
     items: {
-      en: ["PostgreSQL", "MySQL", "MongoDB", "Firebase (Realtime Database, Auth, Storage)"],
-      es: ["PostgreSQL", "MySQL", "MongoDB", "Firebase (Realtime Database, Auth, Storage)"],
+      en: ["PostgreSQL", "MySQL", "MongoDB", "Firebase"],
+      es: ["PostgreSQL", "MySQL", "MongoDB", "Firebase"],
     },
   },
   {
@@ -95,8 +83,8 @@ export const skillGroups: SkillGroup[] = [
     id: "delivery",
     label: { en: "Delivery & tooling", es: "Entrega y herramientas" },
     items: {
-      en: ["Git", "GitHub", "CI/CD", "Vercel", "Jira", "Scrum", "Figma", "GitHub Copilot", "OpenCode (AI-assisted development)"],
-      es: ["Git", "GitHub", "CI/CD", "Vercel", "Jira", "Scrum", "Figma", "GitHub Copilot", "OpenCode (desarrollo asistido por IA)"],
+      en: ["Git", "GitHub", "CI/CD", "Vercel", "Figma", "GitHub Copilot", "OpenCode"],
+      es: ["Git", "GitHub", "CI/CD", "Vercel", "Figma", "GitHub Copilot", "OpenCode"],
     },
   },
 ];

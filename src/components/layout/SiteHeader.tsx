@@ -1,8 +1,8 @@
-import Link from "next/link";
 import { BrandMark } from "@/components/brand/MonogramMark";
 import { LocaleToggle } from "@/components/i18n/LocaleToggle";
 import { SectionNav } from "@/components/layout/SectionNav";
 import { ThemeToggle } from "@/components/theme/ThemeToggle";
+import { DownloadIcon } from "@/components/ui/icons";
 import { profile } from "@/content/profile";
 import type { Locale } from "@/content/types";
 import type { Dictionary } from "@/i18n";
@@ -14,31 +14,37 @@ export function SiteHeader({
   locale: Locale;
   t: Dictionary;
 }) {
-  const homeHref = locale === "es" ? "/es/" : "/";
-
   return (
     <header className="site-header sticky top-0 z-50 border-b border-line backdrop-blur-md">
-      <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
-        <div className="grid grid-cols-[1fr_auto] items-center gap-x-4 lg:flex lg:h-16 lg:gap-6">
-          <Link
-            href={homeHref}
-            className="flex items-center gap-2.5 py-3 sm:gap-3 lg:py-0"
-            aria-label={profile.name}
+      <div className="mx-auto flex h-14 max-w-[1200px] items-center gap-2 px-4 sm:gap-3 sm:px-8 lg:h-16 lg:gap-6">
+        <a
+          href="#profile"
+          className="flex shrink-0 items-center gap-2.5 sm:gap-3"
+          aria-label={profile.name}
+        >
+          <BrandMark className="h-8 w-8 shrink-0" />
+          <span className="hidden whitespace-nowrap font-display text-base font-bold tracking-[-0.03em] min-[420px]:inline sm:text-lg">
+            {profile.name}
+          </span>
+        </a>
+
+        <div className="min-w-0 flex-1 lg:flex lg:justify-center">
+          <SectionNav t={t} />
+        </div>
+
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+          <a
+            href={profile.cv[locale]}
+            download
+            aria-label={`${t.actions.downloadCv} (PDF)`}
+            className="inline-flex h-10 items-center justify-center gap-1.5 rounded-full border border-line bg-paper px-2.5 text-xs font-semibold text-ink transition-colors hover:border-ink lg:px-3.5"
           >
-            <BrandMark className="h-8 w-8 shrink-0 sm:h-9 sm:w-9" />
-            <span className="whitespace-nowrap font-display text-base font-bold tracking-[-0.03em] sm:text-lg">
-              {profile.name}
-            </span>
-          </Link>
-
-          <div className="order-3 col-span-2 -mx-5 border-t border-line sm:-mx-8 lg:order-none lg:col-span-1 lg:mx-0 lg:flex-1 lg:border-t-0">
-            <SectionNav t={t} />
-          </div>
-
-          <div className="order-2 flex items-center justify-self-end gap-2 lg:order-none">
-            <LocaleToggle locale={locale} t={t} />
-            <ThemeToggle t={t} />
-          </div>
+            <DownloadIcon className="h-4 w-4" />
+            <span className="lg:hidden">CV</span>
+            <span className="hidden lg:inline">{t.actions.downloadCv}</span>
+          </a>
+          <LocaleToggle locale={locale} t={t} />
+          <ThemeToggle t={t} />
         </div>
       </div>
     </header>

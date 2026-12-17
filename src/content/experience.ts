@@ -4,6 +4,10 @@ export const experiences: Experience[] = [
   {
     id: "conto",
     company: "Conto",
+    domain: {
+      en: "Restaurant & venue SaaS",
+      es: "SaaS para gastronomía y locales",
+    },
     role: {
       en: "Founder & Developer",
       es: "Fundador y Desarrollador",
@@ -14,7 +18,7 @@ export const experiences: Experience[] = [
     stack: ["Next.js", "React", "TypeScript", "Supabase", "PostgreSQL"],
     highlights: {
       en: [
-        "Building an MVP for the hospitality sector end to end: product definition, information architecture, data model, UI and deployment.",
+        "Building an MVP for restaurants and venues end to end: product definition, information architecture, data model, UI and deployment.",
         "Designed the data model and role-based access for venue staff and managers, then implemented the screens and flows on top of it.",
         "Use AI-assisted development (OpenCode, GitHub Copilot) to compress the discovery-to-ship cycle and keep a one-person team moving fast.",
       ],
@@ -30,6 +34,10 @@ export const experiences: Experience[] = [
     id: "intive-banco-cordoba",
     company: "Intive",
     client: "Banco de Córdoba",
+    domain: {
+      en: "Regulated banking",
+      es: "Banca regulada",
+    },
     role: {
       en: "Mobile Engineer",
       es: "Ingeniero Mobile",
@@ -55,6 +63,10 @@ export const experiences: Experience[] = [
     id: "globant-seven-parks",
     company: "Globant",
     client: "Seven Parks",
+    domain: {
+      en: "Theme parks · Real-time queues",
+      es: "Parques temáticos · Filas en tiempo real",
+    },
     role: {
       en: "Senior Frontend Developer",
       es: "Desarrollador Frontend Senior",
@@ -79,6 +91,10 @@ export const experiences: Experience[] = [
   {
     id: "kani-health",
     company: "Kani Health",
+    domain: {
+      en: "Healthcare",
+      es: "Salud",
+    },
     role: {
       en: "Frontend Developer",
       es: "Desarrollador Frontend",
@@ -108,6 +124,10 @@ export const experiences: Experience[] = [
     id: "telecom-personal-pay-flow",
     company: "Telecom Argentina",
     client: "Personal Pay / Flow",
+    domain: {
+      en: "Fintech · Streaming · Design system",
+      es: "Fintech · Streaming · Sistema de diseño",
+    },
     role: {
       en: "Frontend Developer",
       es: "Desarrollador Frontend",
@@ -135,6 +155,10 @@ export const experiences: Experience[] = [
     id: "mitrol-crm-forms",
     company: "Mitrol",
     client: "CRM-Forms",
+    domain: {
+      en: "Contact-center CRM",
+      es: "CRM para contact center",
+    },
     role: {
       en: "Frontend Developer",
       es: "Desarrollador Frontend",
@@ -158,6 +182,10 @@ export const experiences: Experience[] = [
     id: "black-mountain",
     company: "Black Mountain",
     client: "LemonBrew / Paymints",
+    domain: {
+      en: "Real-estate payments",
+      es: "Pagos inmobiliarios",
+    },
     role: {
       en: "Frontend Developer",
       es: "Desarrollador Frontend",
@@ -181,6 +209,10 @@ export const experiences: Experience[] = [
     id: "globant-disney-openbank-rimac",
     company: "Globant",
     client: "Disney, Openbank, Rimac",
+    domain: {
+      en: "Banking · Media · Insurance",
+      es: "Banca · Medios · Seguros",
+    },
     role: {
       en: "Web UI Developer",
       es: "Desarrollador Web UI",
@@ -206,6 +238,10 @@ export const experiences: Experience[] = [
     id: "sovos-tce",
     company: "Sovos",
     client: "Tax Calculation Engine",
+    domain: {
+      en: "Tax software",
+      es: "Software impositivo",
+    },
     role: {
       en: "Software Engineer",
       es: "Ingeniero de Software",
@@ -226,6 +262,10 @@ export const experiences: Experience[] = [
   {
     id: "plato-del-dia",
     company: "Plato del Día",
+    domain: {
+      en: "Food delivery",
+      es: "Delivery de comida",
+    },
     role: {
       en: "Mobile Developer",
       es: "Desarrollador Mobile",
@@ -246,6 +286,10 @@ export const experiences: Experience[] = [
   {
     id: "play-on",
     company: "Play On",
+    domain: {
+      en: "Fantasy gaming",
+      es: "Juegos de fantasía",
+    },
     role: {
       en: "Web Developer",
       es: "Desarrollador Web",

@@ -12,11 +12,7 @@ export function Hero({
   t: Dictionary;
 }) {
   return (
-    <section
-      id="profile"
-      aria-labelledby="profile-title"
-      className="scroll-mt-28"
-    >
+    <section id="profile" aria-labelledby="profile-title">
       <div className="grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-14">
         <div>
           <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-medium text-muted">
@@ -49,15 +45,15 @@ export function Hero({
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
-            <a href="#experience" className="button-primary">
-              {t.actions.viewExperience}
-            </a>
             <a
               href={profile.cv[locale]}
               download
-              className="button-secondary"
+              className="button-primary"
             >
-              {t.actions.downloadCv}
+              {t.actions.downloadCv} (PDF)
+            </a>
+            <a href="#experience" className="button-secondary">
+              {t.actions.viewExperience}
             </a>
           </div>
 

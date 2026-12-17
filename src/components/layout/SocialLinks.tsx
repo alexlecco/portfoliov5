@@ -22,7 +22,7 @@ export function SocialLinks({
           href={profile.socials.github}
           target="_blank"
           rel="noopener noreferrer"
-          className="social-link inline-flex items-center gap-2 text-muted transition-colors hover:text-accent"
+          className="social-link inline-flex min-h-10 items-center gap-2 py-2 text-muted transition-colors hover:text-accent"
         >
           <GitHubIcon className="h-4 w-4" />
           <span>GitHub</span>
@@ -34,7 +34,7 @@ export function SocialLinks({
           href={profile.socials.linkedin}
           target="_blank"
           rel="noopener noreferrer"
-          className="social-link inline-flex items-center gap-2 text-muted transition-colors hover:text-accent"
+          className="social-link inline-flex min-h-10 items-center gap-2 py-2 text-muted transition-colors hover:text-accent"
         >
           <LinkedInIcon className="h-4 w-4" />
           <span>LinkedIn</span>

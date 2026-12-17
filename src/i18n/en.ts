@@ -19,6 +19,7 @@ export const en = {
     sending: "Sending...",
     copyEmail: "Copy email",
     copied: "Copied",
+    copyFailed: "Copy failed — select the address",
     backToTop: "Back to top",
     sendEmail: "Send email",
     seeProject: "See project",
@@ -36,6 +37,7 @@ export const en = {
     es: "Spanish",
     switchToEnglish: "Switch to English",
     switchToSpanish: "Switch to Spanish",
+    switched: "Language switched to English",
   },
   hero: {
     facts: {
@@ -57,10 +59,13 @@ export const en = {
     education: "Education",
     languages: "Languages",
     downloadCv: "Download CV",
+    earlier: "Earlier experience",
+    earlyCareer: "Early career",
+    roles: "roles",
   },
   projects: {
     title: "Projects",
-    intro: "A few things I'm building, starting with Conto.",
+    intro: "Things I'm building. Conto is the current focus.",
     status: {
       live: "Live",
       "in-progress": "In progress",
@@ -68,17 +73,16 @@ export const en = {
     },
     emptyTitle: "More projects are in the works.",
     emptyBody:
-      "If you're building something in fintech, health or hospitality, I'd like to hear about it.",
+      "If you're building something in fintech, health or restaurants and venues, I'd like to hear about it.",
     emptyCta: "Tell me about it",
   },
   contact: {
     title: "Contact",
     intro: "Have a role, a product or an idea? Send me a note.",
     emailLabel: "Email",
-    locationLabel: "Location",
-    timezoneLabel: "Timezone",
     socialsLabel: "Elsewhere",
     form: {
+      title: "Send a message",
       name: "Name",
       email: "Email",
       message: "Message",
@@ -88,10 +92,19 @@ export const en = {
       successTitle: "Message sent.",
       successBody: "Thanks for reaching out. I'll get back to you soon.",
       sendAnother: "Send another message",
-      error: "Something went wrong. Try again or email me directly.",
-      fallbackTitle: "Prefer email?",
-      fallbackBody: "Write to me directly and I'll get back to you.",
-      fallbackCta: "Send email",
+      errorLead: "Something went wrong. Try again, or",
+      errorLink: "email me directly.",
+      fieldRequired: "This field is required.",
+      emailInvalid: "Enter a valid email address.",
+      fallbackTitle: "Email me directly",
+      fallbackBody:
+        "Tell me about the role, product or timeline and I'll get back to you.",
+      fallbackListTitle: "What to include",
+      fallbackItems: [
+        "The role or product",
+        "A link, if there is one",
+        "Timeline or availability",
+      ],
     },
   },
   footer: {
@@ -105,6 +118,10 @@ export const en = {
   },
 } as const;
 
-type Widen<T> = T extends string ? string : { [K in keyof T]: Widen<T[K]> };
+type Widen<T> = T extends string
+  ? string
+  : T extends readonly (infer U)[]
+    ? readonly Widen<U>[]
+    : { -readonly [K in keyof T]: Widen<T[K]> };
 
 export type Dictionary = Widen<typeof en>;
